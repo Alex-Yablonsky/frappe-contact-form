@@ -1,0 +1,274 @@
+{
+  "actions": [],
+  "allow_rename": 0,
+  "creation": "2026-06-04 00:00:00.000000",
+  "doctype": "DocType",
+  "editable_grid": 1,
+  "engine": "InnoDB",
+  "field_order": [
+    "general_section",
+    "enabled",
+    "recipient_email",
+    "sender_email_account",
+    "default_subject_prefix",
+    "success_message",
+    "error_message",
+    "captcha_section",
+    "captcha_provider",
+    "turnstile_section",
+    "turnstile_enabled",
+    "turnstile_site_key",
+    "turnstile_secret_key",
+    "recaptcha_section",
+    "recaptcha_site_key",
+    "recaptcha_secret_key",
+    "recaptcha_v3_min_score",
+    "recaptcha_v3_action",
+    "anti_spam_section",
+    "honeypot_enabled",
+    "rate_limit_enabled",
+    "rate_limit_per_ip_per_hour",
+    "rate_limit_per_email_per_hour",
+    "minimum_submit_time_seconds",
+    "max_subject_length",
+    "max_message_length",
+    "allowed_origins",
+    "privacy_section",
+    "store_submissions",
+    "consent_required",
+    "consent_label",
+    "debug_section",
+    "debug_mode"
+  ],
+  "fields": [
+    {
+      "fieldname": "general_section",
+      "fieldtype": "Section Break",
+      "label": "General"
+    },
+    {
+      "default": "0",
+      "fieldname": "enabled",
+      "fieldtype": "Check",
+      "label": "Enabled"
+    },
+    {
+      "description": "Server-side recipient email. This value is never accepted from frontend requests.",
+      "fieldname": "recipient_email",
+      "fieldtype": "Data",
+      "label": "Recipient Email"
+    },
+    {
+      "description": "Optional sender email or Email Account name. Leave empty to use Frappe default outgoing email.",
+      "fieldname": "sender_email_account",
+      "fieldtype": "Data",
+      "label": "Sender Email Account"
+    },
+    {
+      "default": "[Contact Form]",
+      "fieldname": "default_subject_prefix",
+      "fieldtype": "Data",
+      "label": "Default Subject Prefix"
+    },
+    {
+      "default": "Thank you. Your message has been sent.",
+      "fieldname": "success_message",
+      "fieldtype": "Small Text",
+      "label": "Success Message"
+    },
+    {
+      "default": "Sorry, we could not send your message. Please try again later.",
+      "fieldname": "error_message",
+      "fieldtype": "Small Text",
+      "label": "Public Error Message"
+    },
+    {
+      "fieldname": "captcha_section",
+      "fieldtype": "Section Break",
+      "label": "CAPTCHA"
+    },
+    {
+      "default": "None",
+      "description": "Choose one CAPTCHA provider. Only the selected provider script is loaded on the frontend.",
+      "fieldname": "captcha_provider",
+      "fieldtype": "Select",
+      "label": "CAPTCHA Provider",
+      "options": "None\nCloudflare Turnstile\nGoogle reCAPTCHA v2\nGoogle reCAPTCHA v3"
+    },
+    {
+      "depends_on": "eval:doc.captcha_provider=='Cloudflare Turnstile'",
+      "fieldname": "turnstile_section",
+      "fieldtype": "Section Break",
+      "label": "Cloudflare Turnstile"
+    },
+    {
+      "default": "0",
+      "description": "Legacy compatibility field. Use CAPTCHA Provider instead.",
+      "fieldname": "turnstile_enabled",
+      "fieldtype": "Check",
+      "hidden": 1,
+      "label": "Legacy Turnstile Enabled"
+    },
+    {
+      "depends_on": "eval:doc.captcha_provider=='Cloudflare Turnstile'",
+      "fieldname": "turnstile_site_key",
+      "fieldtype": "Data",
+      "label": "Turnstile Site Key"
+    },
+    {
+      "depends_on": "eval:doc.captcha_provider=='Cloudflare Turnstile'",
+      "fieldname": "turnstile_secret_key",
+      "fieldtype": "Password",
+      "label": "Turnstile Secret Key"
+    },
+    {
+      "depends_on": "eval:doc.captcha_provider=='Google reCAPTCHA v2' || doc.captcha_provider=='Google reCAPTCHA v3'",
+      "fieldname": "recaptcha_section",
+      "fieldtype": "Section Break",
+      "label": "Google reCAPTCHA"
+    },
+    {
+      "depends_on": "eval:doc.captcha_provider=='Google reCAPTCHA v2' || doc.captcha_provider=='Google reCAPTCHA v3'",
+      "fieldname": "recaptcha_site_key",
+      "fieldtype": "Data",
+      "label": "Google reCAPTCHA Site Key"
+    },
+    {
+      "depends_on": "eval:doc.captcha_provider=='Google reCAPTCHA v2' || doc.captcha_provider=='Google reCAPTCHA v3'",
+      "fieldname": "recaptcha_secret_key",
+      "fieldtype": "Password",
+      "label": "Google reCAPTCHA Secret Key"
+    },
+    {
+      "default": "0.5",
+      "depends_on": "eval:doc.captcha_provider=='Google reCAPTCHA v3'",
+      "description": "Recommended starting point: 0.5. Higher is stricter. Lower is more permissive.",
+      "fieldname": "recaptcha_v3_min_score",
+      "fieldtype": "Float",
+      "label": "Google reCAPTCHA v3 Minimum Score"
+    },
+    {
+      "default": "contact_form",
+      "depends_on": "eval:doc.captcha_provider=='Google reCAPTCHA v3'",
+      "description": "Expected action name for reCAPTCHA v3 token verification.",
+      "fieldname": "recaptcha_v3_action",
+      "fieldtype": "Data",
+      "label": "Google reCAPTCHA v3 Action"
+    },
+    {
+      "fieldname": "anti_spam_section",
+      "fieldtype": "Section Break",
+      "label": "Anti-Spam"
+    },
+    {
+      "default": "1",
+      "fieldname": "honeypot_enabled",
+      "fieldtype": "Check",
+      "label": "Honeypot Enabled"
+    },
+    {
+      "default": "1",
+      "fieldname": "rate_limit_enabled",
+      "fieldtype": "Check",
+      "label": "Rate Limit Enabled"
+    },
+    {
+      "default": "5",
+      "fieldname": "rate_limit_per_ip_per_hour",
+      "fieldtype": "Int",
+      "label": "Rate Limit per IP per Hour"
+    },
+    {
+      "default": "3",
+      "fieldname": "rate_limit_per_email_per_hour",
+      "fieldtype": "Int",
+      "label": "Rate Limit per Email per Hour"
+    },
+    {
+      "default": "3",
+      "fieldname": "minimum_submit_time_seconds",
+      "fieldtype": "Int",
+      "label": "Minimum Submit Time Seconds"
+    },
+    {
+      "default": "160",
+      "fieldname": "max_subject_length",
+      "fieldtype": "Int",
+      "label": "Max Subject Length"
+    },
+    {
+      "default": "5000",
+      "fieldname": "max_message_length",
+      "fieldtype": "Int",
+      "label": "Max Message Length"
+    },
+    {
+      "description": "Optional allow-list, one origin per line. Example: https://example.com. Leave empty to allow same-site usage without strict origin filtering.",
+      "fieldname": "allowed_origins",
+      "fieldtype": "Small Text",
+      "label": "Allowed Origins"
+    },
+    {
+      "fieldname": "privacy_section",
+      "fieldtype": "Section Break",
+      "label": "Privacy"
+    },
+    {
+      "default": "0",
+      "description": "Default must remain OFF. Future feature only.",
+      "fieldname": "store_submissions",
+      "fieldtype": "Check",
+      "label": "Store Submissions"
+    },
+    {
+      "default": "1",
+      "fieldname": "consent_required",
+      "fieldtype": "Check",
+      "label": "Consent Required"
+    },
+    {
+      "default": "I agree that my submitted data may be processed for the purpose of responding to my enquiry, in accordance with the Privacy Policy.",
+      "fieldname": "consent_label",
+      "fieldtype": "Small Text",
+      "label": "Consent Label"
+    },
+    {
+      "fieldname": "debug_section",
+      "fieldtype": "Section Break",
+      "label": "Debug"
+    },
+    {
+      "default": "0",
+      "fieldname": "debug_mode",
+      "fieldtype": "Check",
+      "label": "Debug Mode"
+    }
+  ],
+  "index_web_pages_for_search": 1,
+  "issingle": 1,
+  "links": [],
+  "modified": "2026-06-04 00:00:00.000000",
+  "modified_by": "Administrator",
+  "module": "Frappe Contact Form",
+  "name": "Frappe Contact Form Settings",
+  "owner": "Administrator",
+  "permissions": [
+    {
+      "create": 1,
+      "delete": 0,
+      "email": 1,
+      "export": 1,
+      "print": 1,
+      "read": 1,
+      "report": 1,
+      "role": "System Manager",
+      "share": 1,
+      "write": 1
+    }
+  ],
+  "quick_entry": 0,
+  "sort_field": "modified",
+  "sort_order": "DESC",
+  "states": [],
+  "track_changes": 1
+}
