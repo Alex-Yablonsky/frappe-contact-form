@@ -31,22 +31,6 @@
       captchaError: "CAPTCHA verification is not ready. Please try again.",
       consentFallback:
         "I agree that my submitted data may be processed for the purpose of responding to my enquiry, in accordance with the Privacy Policy."
-    },
-    lt: {
-      unavailable: "Kontaktų forma šiuo metu nepasiekiama.",
-      name: "Vardas",
-      email: "El. paštas",
-      phone: "Telefonas",
-      subject: "Tema",
-      message: "Žinutė",
-      send: "Siųsti žinutę",
-      sending: "Siunčiama...",
-      successFallback: "Ačiū. Jūsų žinutė išsiųsta.",
-      errorFallback: "Atsiprašome, žinutės išsiųsti nepavyko. Bandykite dar kartą vėliau.",
-      networkError: "Ryšio klaida. Bandykite dar kartą vėliau.",
-      captchaError: "CAPTCHA patikra dar neparuošta. Bandykite dar kartą.",
-      consentFallback:
-        "Sutinku, kad mano pateikti duomenys būtų tvarkomi atsakymo į užklausą tikslu pagal Privatumo politiką."
     }
   };
 

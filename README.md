@@ -4,7 +4,7 @@
 
 It provides an embeddable public contact form that sends messages by email through Frappe’s outgoing email system, without creating CRM Leads, Web Form Submissions, Communications, or storing message bodies in the database by default.
 
-Current release: **v1.0.0**
+Current release: **v1.0.1**
 
 ---
 
@@ -278,18 +278,17 @@ Add this HTML to a Frappe website page, Builder page, Web Template, or custom pa
 <script src="/assets/frappe_contact_form/js/embed.js"></script>
 ```
 
-### Lithuanian labels example
+### Custom labels example
 
 ```html
 <div
   data-frappe-contact-form="main"
-  data-fcf-locale="lt"
-  data-fcf-button-label="Siųsti žinutę"
-  data-fcf-label-name="Vardas"
-  data-fcf-label-email="El. paštas"
-  data-fcf-label-phone="Telefonas"
-  data-fcf-label-subject="Tema"
-  data-fcf-label-message="Žinutė"
+  data-fcf-button-label="Send message"
+  data-fcf-label-name="Name"
+  data-fcf-label-email="Email"
+  data-fcf-label-phone="Phone"
+  data-fcf-label-subject="Subject"
+  data-fcf-label-message="Message"
 ></div>
 
 <script src="/assets/frappe_contact_form/js/embed.js"></script>
