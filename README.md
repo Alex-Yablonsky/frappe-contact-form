@@ -4,7 +4,9 @@
 
 It provides an embeddable public contact form that sends messages by email through Frappe’s outgoing email system, without creating CRM Leads, Web Form Submissions, Communications, or storing message bodies in the database by default.
 
-Current release: **v1.0.1**
+Current release: **v1.0.2**
+
+Developed and maintained by [Yablonsky.io](https://yablonsky.io/).
 
 ---
 
@@ -472,6 +474,14 @@ Includes:
 - no Web Form Submission storage by default.
 
 ---
+
+---
+
+## Author
+
+Developed and maintained by [Yablonsky.io](https://yablonsky.io/).
+
+For business, automation, AI, SEO and Frappe-related projects, visit [Yablonsky.io](https://yablonsky.io/).
 
 ## License
 
