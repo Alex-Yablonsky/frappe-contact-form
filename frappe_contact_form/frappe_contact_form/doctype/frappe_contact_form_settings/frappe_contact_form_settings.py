@@ -20,6 +20,12 @@ class FrappeContactFormSettings(Document):
         if self.default_subject_prefix:
             self.default_subject_prefix = self.default_subject_prefix.strip()
 
+        if getattr(self, "sender_copy_subject_prefix", None):
+            self.sender_copy_subject_prefix = self.sender_copy_subject_prefix.strip()
+
+        if getattr(self, "sender_copy_intro", None):
+            self.sender_copy_intro = self.sender_copy_intro.strip()
+
         if not self.captcha_provider:
             # Backward compatibility for the first MVP version.
             if getattr(self, "turnstile_enabled", 0):

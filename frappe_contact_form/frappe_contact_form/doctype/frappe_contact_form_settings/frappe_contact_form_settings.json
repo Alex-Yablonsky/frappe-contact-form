@@ -9,6 +9,9 @@
     "general_section",
     "enabled",
     "recipient_email",
+    "send_copy_to_sender",
+    "sender_copy_subject_prefix",
+    "sender_copy_intro",
     "sender_email_account",
     "default_subject_prefix",
     "success_message",
@@ -53,10 +56,31 @@
       "label": "Enabled"
     },
     {
-      "description": "Server-side recipient email. This value is never accepted from frontend requests.",
+      "description": "One or more internal recipient email addresses. Use comma, semicolon or one email per line.",
       "fieldname": "recipient_email",
       "fieldtype": "Data",
-      "label": "Recipient Email"
+      "label": "Recipient Email(s)"
+    },
+    {
+      "fieldname": "send_copy_to_sender",
+      "fieldtype": "Check",
+      "label": "Send Copy to Sender",
+      "default": "1",
+      "description": "Send a confirmation copy to the email address submitted in the form."
+    },
+    {
+      "fieldname": "sender_copy_subject_prefix",
+      "fieldtype": "Data",
+      "label": "Sender Copy Subject Prefix",
+      "default": "Copy of your message",
+      "depends_on": "eval:doc.send_copy_to_sender"
+    },
+    {
+      "fieldname": "sender_copy_intro",
+      "fieldtype": "Small Text",
+      "label": "Sender Copy Intro",
+      "default": "Thank you. We have received your message. A copy of your submission is included below.",
+      "depends_on": "eval:doc.send_copy_to_sender"
     },
     {
       "description": "Optional sender email or Email Account name. Leave empty to use Frappe default outgoing email.",

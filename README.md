@@ -2,11 +2,11 @@
 
 **Frappe Contact Form App** is a lightweight, SMTP-only contact form app for Frappe Framework.
 
-It provides an embeddable public contact form that sends messages by email through Frappe’s outgoing email system, without creating CRM Leads, Web Form Submissions, Communications, or storing message bodies in the database by default.
-
-Current release: **v1.0.2**
+Current release: **v1.0.3**
 
 Developed and maintained by [Yablonsky.io](https://yablonsky.io/).
+
+It provides an embeddable public contact form that sends messages by email through Frappe’s outgoing email system, without creating CRM Leads, Web Form Submissions, Communications, or storing message bodies in the database by default.
 
 ---
 
@@ -16,21 +16,25 @@ Frappe has powerful Web Forms and CRM forms, but they are often too heavy for a 
 
 For many websites, a contact form should only do one thing:
 
-> accept a message, validate it, protect it from spam, and send it to a configured email inbox.
+> accept a message, validate it, protect it from spam, send it to the configured inbox, and send the visitor a copy of what they submitted.
 
 This app solves that problem by separating a simple contact form from CRM workflows.
 
 Use it when you need:
 
-- a public contact form for a Frappe website;
-- SMTP-only message delivery;
-- no CRM Lead creation by default;
-- no Web Form Submission storage by default;
-- Cloudflare Turnstile support;
-- Google reCAPTCHA v2 support;
-- Google reCAPTCHA v3 support;
-- rate limiting and honeypot protection;
-- a reusable embeddable form that can be styled by each website.
+* a public contact form for a Frappe website;
+* SMTP-only message delivery;
+* no CRM Lead creation by default;
+* no Web Form Submission storage by default;
+* internal recipient email configured server-side;
+* support for one or multiple internal recipient addresses;
+* reply-to behaviour based on the visitor’s submitted email;
+* optional confirmation copy sent to the sender;
+* Cloudflare Turnstile support;
+* Google reCAPTCHA v2 support;
+* Google reCAPTCHA v3 support;
+* rate limiting and honeypot protection;
+* a reusable embeddable form that can be styled by each website.
 
 ---
 
@@ -44,25 +48,65 @@ The recipient email is configured server-side in **Frappe Contact Form Settings*
 
 ### No CRM submissions by default
 
-The app does not create:
+The app does not create CRM Leads, Web Form Submissions, Communications, or other CRM records by default.
 
-- CRM Lead
-- Web Form Submission
-- Communication
-- Contact
-- Address
-- custom message database records
+This keeps the contact form separate from business workflows unless the site owner explicitly builds additional logic later.
 
-This makes it suitable for administrative, legal, partnership, media, advertising, and general contact pages where creating sales leads is not desired.
+### Multiple internal recipients
+
+The **Recipient Email(s)** setting can contain one or more internal recipient email addresses.
+
+Supported separators:
+
+* comma;
+* semicolon;
+* new line.
+
+Example:
+
+```text
+admin@example.com, sales@example.com
+```
+
+or:
+
+```text
+admin@example.com
+sales@example.com
+support@example.com
+```
+
+### Copy to sender
+
+The app can send a confirmation copy to the email address submitted in the form.
+
+This is useful because:
+
+* the site owner receives the enquiry;
+* the visitor receives a copy of what they submitted;
+* the visitor can remember exactly what they asked;
+* the reply path stays clear.
+
+The internal recipient email uses:
+
+```text
+Reply-To: visitor email submitted in the form
+```
+
+The sender copy email uses:
+
+```text
+Reply-To: first configured internal recipient email
+```
 
 ### CAPTCHA provider selection
 
 The app supports one selected CAPTCHA provider at a time:
 
-- `None`
-- `Cloudflare Turnstile`
-- `Google reCAPTCHA v2`
-- `Google reCAPTCHA v3`
+* `None`
+* `Cloudflare Turnstile`
+* `Google reCAPTCHA v2`
+* `Google reCAPTCHA v3`
 
 The selected provider is configured in **Frappe Contact Form Settings**.
 
@@ -72,33 +116,26 @@ Only the selected frontend script is loaded. If CAPTCHA Provider is `None`, no C
 
 The app includes:
 
-- honeypot field;
-- minimum submit time;
-- rate limit by IP;
-- rate limit by email;
-- optional CAPTCHA validation;
-- origin allow-list;
-- required consent checkbox.
+* honeypot protection;
+* rate limiting per IP;
+* rate limiting per submitted email;
+* minimum submit time validation;
+* optional CAPTCHA validation;
+* subject and message length limits;
+* optional origin allow-list.
 
-### Frappe session compatibility
+---
 
-The embedded frontend supports guest users and logged-in Frappe users.
+## Requirements
 
-For logged-in sessions, the app automatically attaches the CSRF token to the submit request.
+* Frappe Framework v16.
+* A working Frappe bench and site.
+* Configured outgoing email in Frappe.
+* Access to Desk / Admin for app settings.
+* Optional Cloudflare Turnstile keys.
+* Optional Google reCAPTCHA v2 or v3 keys.
 
-### Clean styling model
-
-The app ships with neutral product CSS.
-
-For project-specific styling, use:
-
-```html
-data-fcf-no-css="1"
-```
-
-on the embed container and style the `.fcf-*` classes in your site, theme, or page CSS.
-
-This keeps the app reusable across different Frappe websites.
+No external database, SaaS backend, or third-party form service is required.
 
 ---
 
@@ -106,49 +143,29 @@ This keeps the app reusable across different Frappe websites.
 
 ### Tested with
 
-- Frappe Framework: `16.18.3`
-- Frappe CRM: `1.72.0`
-- Frappe Builder: `1.24.7`
-- Ubuntu: `24.04`
-- Bench production setup with Supervisor and Nginx
-- Outgoing Email Account configured in Frappe
+* Frappe Framework v16.18.x.
+* Ubuntu-based production bench environment.
+* Frappe websites and custom website pages.
 
-### Expected compatibility
+### ERPNext compatibility
 
-- Frappe Framework `v16.x`
-- ERPNext `v16.x` environments, because the app depends on Frappe Framework and does not require ERPNext-specific DocTypes.
+ERPNext is **not required**.
 
-### Not required
+The app is expected to work on ERPNext v16 sites that run on Frappe Framework v16, because it works at the Frappe website/email layer and does not depend on ERPNext-specific DocTypes or modules.
 
-ERPNext is not required.
+### Frappe Builder compatibility
 
-The app can be installed on a Frappe site without ERPNext.
+Frappe Builder is optional.
 
-### Not tested
-
-- Frappe Framework v15
-- Frappe Framework v14
-- Frappe Cloud custom app deployment
-- multi-tenant shared-hosting setups outside standard Bench
-
----
-
-## Requirements
-
-- Frappe Bench
-- Frappe Framework v16 site
-- Working outgoing email configuration in Frappe
-- Optional Cloudflare Turnstile keys
-- Optional Google reCAPTCHA v2 or v3 keys
+The form can be embedded into regular Frappe pages, custom HTML blocks, Builder pages, or any page where the required HTML container and script can be added.
 
 ---
 
 ## Installation
 
-From your bench directory:
+From your Frappe bench:
 
 ```bash
-cd /path/to/frappe-bench
 bench get-app frappe_contact_form https://github.com/Alex-Yablonsky/frappe-contact-form
 bench --site your-site.example.com install-app frappe_contact_form
 bench --site your-site.example.com migrate
@@ -157,21 +174,15 @@ bench --site your-site.example.com clear-cache
 bench --site your-site.example.com clear-website-cache
 ```
 
-For production setups, restart the web workers if needed:
+Restart your web process if needed:
 
 ```bash
 sudo supervisorctl restart your-bench-name-web:
 ```
 
-Replace:
-
-- `Alex-Yablonsky` with your GitHub organization or username;
-- `your-site.example.com` with your Frappe site name;
-- `your-bench-name-web` with your Supervisor group name.
-
 ---
 
-## Configuration
+## Admin access
 
 Open Desk and search for:
 
@@ -179,56 +190,97 @@ Open Desk and search for:
 Frappe Contact Form Settings
 ```
 
-Configure the following fields.
+Direct admin URLs usually look like:
+
+```text
+/app/frappe-contact-form-settings
+```
+
+or:
+
+```text
+/desk/frappe-contact-form-settings
+```
+
+The settings page controls recipients, public messages, CAPTCHA provider, anti-spam rules, consent text, and debug mode.
+
+---
+
+## Configuration
+
+Configure the following fields in **Frappe Contact Form Settings**.
 
 ### General
 
-| Field | Description |
-|---|---|
-| Enabled | Turns the public form on or off. |
-| Recipient Email | Server-side recipient. Public requests cannot override it. |
-| Sender Email Account | Optional sender email/account. Leave empty to use Frappe default outgoing email. |
-| Default Subject Prefix | Prefix added to email subject, for example `[Contact Form]`. |
-| Success Message | Public success message shown after successful submit. |
-| Public Error Message | Generic public error message. |
+| Field                      | Description                                                                                                                              |
+| -------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------- |
+| Enabled                    | Turns the public form on or off.                                                                                                         |
+| Recipient Email(s)         | One or more internal recipient email addresses. Use comma, semicolon, or one email per line. Public requests cannot override this value. |
+| Send Copy to Sender        | Sends a confirmation copy to the email address submitted in the form. Recommended for normal contact forms.                              |
+| Sender Copy Subject Prefix | Subject prefix for the sender confirmation email. Default: `Copy of your message`.                                                       |
+| Sender Copy Intro          | Intro text shown in the sender confirmation email.                                                                                       |
+| Sender Email Account       | Optional sender email/account. Leave empty to use Frappe default outgoing email.                                                         |
+| Default Subject Prefix     | Prefix added to the internal recipient email subject, for example `[Contact Form]`.                                                      |
+| Success Message            | Public success message shown after successful submit.                                                                                    |
+| Public Error Message       | Generic public error message.                                                                                                            |
+
+### Email behaviour
+
+The app sends the main contact form message to the configured internal recipient address or addresses.
+
+The main recipient email uses:
+
+```text
+Reply-To: sender email submitted in the form
+```
+
+When **Send Copy to Sender** is enabled, the sender also receives a copy of their submitted message.
+
+The sender copy email uses:
+
+```text
+Reply-To: first configured internal recipient email
+```
+
+This allows the site owner to reply directly to the visitor, while the visitor also keeps a copy of what they submitted.
 
 ### CAPTCHA
 
-| Field | Description |
-|---|---|
-| CAPTCHA Provider | `None`, `Cloudflare Turnstile`, `Google reCAPTCHA v2`, or `Google reCAPTCHA v3`. |
-| Turnstile Site Key | Public Cloudflare Turnstile key. |
-| Turnstile Secret Key | Private Cloudflare Turnstile secret key. |
-| Google reCAPTCHA Site Key | Public Google reCAPTCHA key. |
-| Google reCAPTCHA Secret Key | Private Google reCAPTCHA secret key. |
-| Google reCAPTCHA v3 Minimum Score | Minimum accepted v3 score. Default: `0.5`. |
-| Google reCAPTCHA v3 Action | Expected v3 action name. Default: `contact_form`. |
+| Field                             | Description                                                                      |
+| --------------------------------- | -------------------------------------------------------------------------------- |
+| CAPTCHA Provider                  | `None`, `Cloudflare Turnstile`, `Google reCAPTCHA v2`, or `Google reCAPTCHA v3`. |
+| Turnstile Site Key                | Public Cloudflare Turnstile key.                                                 |
+| Turnstile Secret Key              | Private Cloudflare Turnstile secret key.                                         |
+| Google reCAPTCHA Site Key         | Public Google reCAPTCHA key.                                                     |
+| Google reCAPTCHA Secret Key       | Private Google reCAPTCHA secret key.                                             |
+| Google reCAPTCHA v3 Minimum Score | Minimum accepted v3 score. Default: `0.5`.                                       |
+| Google reCAPTCHA v3 Action        | Expected v3 action name. Default: `contact_form`.                                |
 
 ### Anti-spam
 
-| Field | Description |
-|---|---|
-| Honeypot Enabled | Enables hidden trap field for bots. |
-| Rate Limit Enabled | Enables rate limit checks. |
-| Rate Limit per IP per Hour | Default: `5` or your preferred value. |
-| Rate Limit per Email per Hour | Default: `3` or your preferred value. |
-| Minimum Submit Time Seconds | Blocks unrealistically fast submissions. |
-| Max Subject Length | Default: `160`. |
-| Max Message Length | Default: `5000`. |
-| Allowed Origins | Optional allow-list, one origin per line. |
+| Field                         | Description                               |
+| ----------------------------- | ----------------------------------------- |
+| Honeypot Enabled              | Enables hidden trap field for bots.       |
+| Rate Limit Enabled            | Enables rate limit checks.                |
+| Rate Limit per IP per Hour    | Default: `5` or your preferred value.     |
+| Rate Limit per Email per Hour | Default: `3` or your preferred value.     |
+| Minimum Submit Time Seconds   | Blocks unrealistically fast submissions.  |
+| Max Subject Length            | Default: `160`.                           |
+| Max Message Length            | Default: `5000`.                          |
+| Allowed Origins               | Optional allow-list, one origin per line. |
 
 ### Privacy
 
-| Field | Description |
-|---|---|
+| Field             | Description                                         |
+| ----------------- | --------------------------------------------------- |
 | Store Submissions | Reserved for future use. Default should remain off. |
-| Consent Required | Requires consent checkbox before submit. |
-| Consent Label | Public consent text. |
+| Consent Required  | Requires consent checkbox before submit.            |
+| Consent Label     | Public consent text.                                |
 
 ### Debug
 
-| Field | Description |
-|---|---|
+| Field      | Description                                                               |
+| ---------- | ------------------------------------------------------------------------- |
 | Debug Mode | Shows more specific public errors during testing. Turn off in production. |
 
 ---
@@ -237,33 +289,47 @@ Configure the following fields.
 
 ### Cloudflare Turnstile
 
-Create a Turnstile widget in Cloudflare and copy:
+Create a Turnstile widget in Cloudflare.
 
-- Site Key
-- Secret Key
+Recommended basic setup:
 
-Use these in **Frappe Contact Form Settings**.
+* Widget Mode: `Managed`
+* Hostname: your public site domain
+* Pre-clearance: off unless you intentionally use Cloudflare security rules that need it
 
-Cloudflare Turnstile can be used without routing the website through Cloudflare. The widget still needs its own sitekey and secret key pair.
+Copy the generated values into **Frappe Contact Form Settings**:
+
+* Turnstile Site Key
+* Turnstile Secret Key
+
+Select:
+
+```text
+CAPTCHA Provider: Cloudflare Turnstile
+```
 
 ### Google reCAPTCHA v2 or v3
 
 Create website keys in Google reCAPTCHA / Google Cloud reCAPTCHA and copy:
 
-- Site Key
-- Secret Key
+* Site Key
+* Secret Key
 
-Then select either:
+Then select one of:
 
-- `Google reCAPTCHA v2`
-- `Google reCAPTCHA v3`
+```text
+Google reCAPTCHA v2
+Google reCAPTCHA v3
+```
 
 For v3, also configure:
 
-- Minimum Score
-- Action
+```text
+Google reCAPTCHA v3 Minimum Score
+Google reCAPTCHA v3 Action
+```
 
-Default action:
+Default v3 action:
 
 ```text
 contact_form
@@ -271,16 +337,9 @@ contact_form
 
 ---
 
-## Embedding the form
+## Embed the form
 
-Add this HTML to a Frappe website page, Builder page, Web Template, or custom page:
-
-```html
-<div data-frappe-contact-form="main"></div>
-<script src="/assets/frappe_contact_form/js/embed.js"></script>
-```
-
-### Custom labels example
+Add the form container to a page:
 
 ```html
 <div
@@ -298,73 +357,82 @@ Add this HTML to a Frappe website page, Builder page, Web Template, or custom pa
 
 ### Disable product CSS and use page/theme CSS
 
+The app includes a small default CSS file, but a website can use its own page or theme CSS instead.
+
 ```html
 <div
   data-frappe-contact-form="main"
-  data-fcf-no-css="1"
+  data-fcf-load-css="0"
 ></div>
 
 <script src="/assets/frappe_contact_form/js/embed.js"></script>
 ```
 
-When `data-fcf-no-css="1"` is used, the app does not load its own CSS. You can style the form through your site or page CSS.
+This is useful when the app is used as a clean reusable component and the final visual style should come from the website theme.
 
 ---
 
-## Frontend data attributes
+## Frontend labels
 
-| Attribute | Description |
-|---|---|
-| `data-frappe-contact-form` | Form slug. Example: `main`. |
-| `data-fcf-locale` | Currently supports `en` and `lt`. |
-| `data-fcf-no-css` | Set to `1` to disable app CSS. |
-| `data-fcf-hide-phone` | Set to `1` to hide phone field. |
-| `data-fcf-hide-subject` | Set to `1` to hide subject field. |
-| `data-fcf-subject` | Default subject when subject field is hidden. |
-| `data-fcf-button-label` | Custom submit button label. |
-| `data-fcf-label-name` | Custom name label. |
-| `data-fcf-label-email` | Custom email label. |
-| `data-fcf-label-phone` | Custom phone label. |
-| `data-fcf-label-subject` | Custom subject label. |
-| `data-fcf-label-message` | Custom message label. |
-| `data-fcf-consent-label` | Custom consent label. |
+Labels can be customized through data attributes:
+
+```html
+<div
+  data-frappe-contact-form="main"
+  data-fcf-button-label="Send message"
+  data-fcf-label-name="Name"
+  data-fcf-label-email="Email"
+  data-fcf-label-phone="Phone"
+  data-fcf-label-subject="Subject"
+  data-fcf-label-message="Message"
+></div>
+```
+
+Site-specific translations should be kept in the target website/page configuration, not hardcoded into the reusable app.
 
 ---
 
-## API endpoints
+## API methods
 
 ### Public settings
 
 ```text
-GET /api/method/frappe_contact_form.api.get_public_settings
+/api/method/frappe_contact_form.api.get_public_settings
 ```
 
-Returns public configuration for the embed script.
+Returns public configuration needed by the frontend:
 
-Secrets are never returned.
+* enabled status;
+* selected CAPTCHA provider;
+* public CAPTCHA site key;
+* success message;
+* consent requirement;
+* consent label.
+
+Private values such as secret keys and recipient emails are never returned by this method.
 
 ### Submit
 
 ```text
-POST /api/method/frappe_contact_form.api.submit
+/api/method/frappe_contact_form.api.submit
 ```
 
-Expected JSON payload:
+Accepts public form submission data and sends the email if validation passes.
+
+Typical JSON payload:
 
 ```json
 {
   "name": "John Smith",
   "email": "john@example.com",
-  "phone": "+37060000000",
-  "subject": "General question",
-  "message": "Hello.",
+  "phone": "+123456789",
+  "subject": "Website enquiry",
+  "message": "Hello, I would like to ask a question.",
   "form_slug": "main",
-  "started_at": "1780600000.00",
+  "started_at": "1780000000",
   "consent": "1",
   "honeypot": "",
-  "website": "",
-  "captcha_token": "",
-  "captcha_action": ""
+  "website": ""
 }
 ```
 
@@ -372,60 +440,76 @@ Expected JSON payload:
 
 ## Security model
 
-The app is intentionally conservative.
+The app follows a server-side security model.
 
-### Server-side recipient
+### Recipient protection
 
 The recipient email is configured in Settings and never accepted from the frontend request.
+
+The frontend cannot override where messages are sent.
+
+### Sender copy protection
+
+Sender copy is controlled by the server-side **Send Copy to Sender** setting.
+
+A sender copy can only be sent to the email address submitted in the form and only after the submission passes validation.
+
+For public websites, keep anti-spam protection enabled. CAPTCHA is strongly recommended when sender copy is enabled.
 
 ### CAPTCHA validation
 
 CAPTCHA tokens are verified server-side.
 
-### Rate limiting
+The frontend only provides the token. The secret key remains server-side.
 
-Rate limits are stored through Frappe cache / Redis.
+### Rate limits
+
+The app can limit submissions by:
+
+* IP address;
+* submitted email address.
 
 ### Honeypot
 
-A hidden field helps block simple bots.
+The frontend includes hidden fields that normal users do not fill in.
 
-### Consent
+If a bot fills them in, the request is rejected.
 
-Consent can be required before submit.
+### Minimum submit time
 
-### No CRM side effects
+The app can reject unrealistically fast submissions.
 
-The app does not create CRM Lead, Web Form Submission, or Communication records.
+This helps block basic automated form posts.
 
 ### No message storage by default
 
 Messages are not stored as database records by default.
 
----
-
-## Email delivery
-
-The app uses Frappe’s outgoing email configuration.
-
-Before using this app in production, verify that your site can send email:
-
-- Outgoing Email Account is configured.
-- DKIM/SPF/DMARC are configured for the sender domain.
-- Email Queue is processing messages.
-
-To inspect recent queue items:
-
-```bash
-bench --site your-site.example.com execute frappe.client.get_list \
---kwargs "{'doctype':'Email Queue','fields':['name','status','sender','creation','modified'],'order_by':'creation desc','limit_page_length':5}"
-```
+This keeps the app lightweight and privacy-oriented.
 
 ---
 
-## Development
+## Production checklist
 
-Run syntax checks:
+Before using the form in production:
+
+* configure outgoing email in Frappe;
+* set Recipient Email(s);
+* enable the app;
+* choose CAPTCHA Provider if needed;
+* keep Honeypot Enabled on;
+* keep Rate Limit Enabled on;
+* keep Minimum Submit Time Seconds enabled;
+* configure public success and error messages;
+* configure consent label according to your privacy policy;
+* enable Send Copy to Sender if you want visitors to receive a copy;
+* set Debug Mode off.
+
+---
+
+## Development notes
+
+Compile-check Python files:
 
 ```bash
 python3 -m py_compile \
@@ -442,38 +526,41 @@ Build assets:
 bench build --app frappe_contact_form
 ```
 
-Run migration after DocType changes:
+Typical release flow:
 
 ```bash
-bench --site your-site.example.com migrate
+git status
+git add .
+git commit -m "Release vX.Y.Z: describe the change"
+git tag -a vX.Y.Z -m "Frappe Contact Form App vX.Y.Z"
+git push origin main
+git push origin vX.Y.Z
 ```
 
 ---
 
-## Release notes
+## Release v1.0.3 highlights
 
-### v1.0.0
-
-Initial stable release.
-
-Includes:
-
-- SMTP-only public contact form;
-- Frappe Contact Form Settings;
-- public embed script;
-- neutral CSS;
-- Cloudflare Turnstile support;
-- Google reCAPTCHA v2 support;
-- Google reCAPTCHA v3 support;
-- server-side CAPTCHA verification;
-- CSRF support for logged-in Frappe sessions;
-- honeypot;
-- rate limiting;
-- consent checkbox;
-- no CRM Lead creation by default;
-- no Web Form Submission storage by default.
+* Added multiple internal recipient email support.
+* Added sender confirmation copy email.
+* Added sender copy subject and intro settings.
+* Documented admin URLs.
+* Documented email reply-to behaviour.
+* Added `ai.yablonsky.io` project link.
+* Kept site-specific language and text outside the reusable app.
 
 ---
+
+## Roadmap
+
+Possible future improvements:
+
+* optional stored submission records;
+* optional file upload support;
+* per-form settings;
+* admin dashboard shortcut / workspace;
+* richer email templates;
+* automated tests for validation and email behaviour.
 
 ---
 
@@ -482,6 +569,10 @@ Includes:
 Developed and maintained by [Yablonsky.io](https://yablonsky.io/).
 
 For business, automation, AI, SEO and Frappe-related projects, visit [Yablonsky.io](https://yablonsky.io/).
+
+AI tools and automation platform: [ai.yablonsky.io](https://ai.yablonsky.io/)
+
+---
 
 ## License
 
